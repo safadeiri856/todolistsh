@@ -17,6 +17,9 @@
     --all: #A9781F;
     --all-tint: #F3E6C6;
 
+    --danger: #B23B2E;
+    --danger-tint: #FBE7E3;
+
     --radius-lg: 20px;
     --radius-md: 12px;
     --radius-sm: 10px;
@@ -211,6 +214,7 @@ body{
     border: 1px solid var(--line);
     border-radius: 999px;
     padding: 6px 6px 6px 18px;
+    transition: border-color .2s ease;
 }
 
 #input-box{
@@ -284,6 +288,58 @@ body{
 
 .composer__sub{
     padding: 10px 18px 0;
+}
+
+.composer__row.invalid{
+    border-color: var(--danger);
+    animation: shake .38s ease;
+}
+
+.composer__row.invalid #input-box{
+    color: var(--danger);
+}
+
+@keyframes shake{
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(3px); }
+    30%, 50%, 70% { transform: translateX(-5px); }
+    40%, 60% { transform: translateX(5px); }
+}
+
+.composer__warning{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--danger);
+    padding: 0 18px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height .22s ease, opacity .2s ease, margin-top .22s ease;
+}
+
+.composer__warning::before{
+    content: "!";
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--danger);
+    color: var(--card);
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.composer__warning.show{
+    max-height: 40px;
+    opacity: 1;
+    margin-top: 9px;
 }
 
 #subtask-input{
@@ -488,8 +544,8 @@ body{
 }
 
 .remove-btn:hover{
-    background: #FCE4E1;
-    color: #B23B2E;
+    background: var(--danger-tint);
+    color: var(--danger);
 }
 
 .list__item.hidden{

@@ -3,6 +3,8 @@ const subtaskInput = document.getElementById("subtask-input");
 const chipsContainer = document.getElementById("chips-container");
 const listContainer = document.getElementById("list-container");
 const composer = document.getElementById("composer");
+const composerRow = document.querySelector(".composer__row");
+const composerWarning = document.getElementById("composer-warning");
 const categorySelect = document.getElementById("category-select");
 const tabsNav = document.getElementById("tabs");
 const tabIndicator = document.getElementById("tab-indicator");
@@ -13,11 +15,13 @@ const todayDate = document.getElementById("today-date");
 const STORAGE_KEY = "todo-data-v3";
 const CATEGORY_LABELS = { work: "Business", personal: "Personal" };
 const INDICATOR_COLOR = { all: "var(--all)", work: "var(--work)", personal: "var(--personal)" };
+const MAX_TITLE_LENGTH = 100;
 
 let tasks = [];
 let pendingSubtasks = [];
 let activeCategory = "work";
 let activeFilter = "all";
+let warningTimer = null;
 
 /* ---------- date header ---------- */
 todayDate.textContent = new Date().toLocaleDateString("en-US", {
@@ -70,7 +74,10 @@ subtaskInput.addEventListener("keydown", (e) => {
     pendingSubtasks.push(text);
     subtaskInput.value = "";
     renderChips();
+    hideWarning();
 });
+
+subtaskInput.addEventListener("input", hideWarning);
 
 chipsContainer.addEventListener("click", (e) => {
     const btn = e.target.closest("button");
@@ -91,14 +98,62 @@ function renderChips(){
     });
 }
 
+/* ---------- validation warnings ---------- */
+function showWarning(message){
+    composerWarning.textContent = message;
+    composerWarning.classList.add("show");
+    composerRow.classList.remove("invalid");
+    void composerRow.offsetWidth; // restart shake animation if triggered again
+    composerRow.classList.add("invalid");
+
+    clearTimeout(warningTimer);
+    warningTimer = setTimeout(hideWarning, 3500);
+}
+
+function hideWarning(){
+    composerWarning.classList.remove("show");
+    composerRow.classList.remove("invalid");
+    clearTimeout(warningTimer);
+}
+
+inputBox.addEventListener("input", hideWarning);
+
 /* ---------- add task ---------- */
 composer.addEventListener("submit", (e) => {
     e.preventDefault();
     const text = inputBox.value.trim();
+
     if(text === ""){
+        showWarning("Write a title before adding it to the list.");
         inputBox.focus();
         return;
     }
+
+    if(text.length > MAX_TITLE_LENGTH){
+        showWarning(`Keep the title under ${MAX_TITLE_LENGTH} characters (currently ${text.length}).`);
+        inputBox.focus();
+        return;
+    }
+
+    const strayStep = subtaskInput.value.trim();
+    if(strayStep !== ""){
+        showWarning(`You typed "${strayStep}" as a step but didn't press Enter — add it or clear it first.`);
+        subtaskInput.focus();
+        return;
+    }
+
+    const isDuplicate = tasks.some(t =>
+        t.category === activeCategory &&
+        !t.checked &&
+        t.text.trim().toLowerCase() === text.toLowerCase()
+    );
+    if(isDuplicate){
+        showWarning("That item is already on your list.");
+        inputBox.focus();
+        return;
+    }
+
+    hideWarning();
 
     const subtasks = pendingSubtasks.map(t => ({
         id: cryptoId(),
