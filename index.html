@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todolist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="desk">
+    <main class="binder">
+
+        <header class="binder__head">
+            <p class="binder__eyebrow">Daily Todolist Ledger</p>
+            <h1 class="binder__title">Todolist</h1>
+            <p class="binder__date" id="today-date"></p>
+        </header>
+
+        <!-- Signature element: filing tabs -->
+        <nav class="tabs" id="tabs" role="tablist" aria-label="Filter by category">
+            <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+            <button class="tab tab--all" data-filter="all" role="tab" aria-selected="true">
+                <span class="tab__label">All</span>
+                <span class="tab__count" id="count-all">0</span>
+            </button>
+            <button class="tab tab--work" data-filter="work" role="tab" aria-selected="false">
+                <span class="tab__label">Business</span>
+                <span class="tab__count" id="count-work">0</span>
+            </button>
+            <button class="tab tab--personal" data-filter="personal" role="tab" aria-selected="false">
+                <span class="tab__label">Personal</span>
+                <span class="tab__count" id="count-personal">0</span>
+            </button>
+        </nav>
+
+        <section class="sheet">
+
+            <form class="composer" id="composer">
+                <div class="composer__row">
+                    <input
+                        type="text"
+                        id="input-box"
+                        placeholder="Add a todolist…"
+                        autocomplete="off"
+                    >
+                    <div class="composer__category" id="category-select" role="radiogroup" aria-label="Choose a category">
+                        <button type="button" class="cat-btn cat-btn--work is-active" data-cat="work" role="radio" aria-checked="true">Business</button>
+                        <button type="button" class="cat-btn cat-btn--personal" data-cat="personal" role="radio" aria-checked="false">Personal</button>
+                    </div>
+                    <button type="submit" class="composer__add" aria-label="Add todolist">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                </div>
+
+                <div class="composer__sub">
+                    <input
+                        type="text"
+                        id="subtask-input"
+                        placeholder="Break it into steps (optional) — type and press Enter"
+                        autocomplete="off"
+                    >
+                    <div class="chips" id="chips-container"></div>
+                </div>
+            </form>
+
+            <ul id="list-container" class="list"></ul>
+
+            <p class="empty-state" id="empty-state">Nothing here yet. Add your first todolist above ↑</p>
+
+        </section>
+
+        <footer class="binder__foot">
+            <span id="remaining-label">No todolists yet</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
